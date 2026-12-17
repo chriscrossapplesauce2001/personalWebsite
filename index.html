@@ -1,338 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>christian hendrik wilsch</title>
-    <link rel="icon" href="smile.png" type="image/png">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>christian hendrik wilsch</title>
+<meta name="description" content="christian hendrik wilsch, mechanical engineer working on robotics and local ai in kiel and hamburg.">
+<link rel="icon" href="smile.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--display:'Libre Baskerville',Baskerville,serif;--body:'Source Serif 4',Georgia,serif;
+  --night:#16100b; --ember:#241910; --sand:#e8a35c; --dust:#d9c7b2; --muted:#a08c78; --line:#3a2a1c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--night)}
+body{font-family:var(--body);color:var(--dust);font-size:17px;line-height:1.6}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--sand);outline-offset:3px;border-radius:2px}
+
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url(dune.jpg) center 40%/cover;transform:scale(1.04);animation:settle 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,16,11,.15) 0%,rgba(22,16,11,.35) 45%,var(--night) 100%)}
+@keyframes settle{to{transform:scale(1)}}
+.hero-inner{position:relative;z-index:1;width:100%;max-width:760px;margin:0 auto;padding:0 24px 56px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+h1{font-family:var(--display);font-weight:300;font-size:clamp(44px,8vw,84px);line-height:.95;letter-spacing:-.02em;color:#fbefe0}
+.sub{margin-top:18px;font-size:18px;color:#f0dcc6;max-width:34ch}
+.portrait{width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid rgba(251,239,224,.6);flex-shrink:0}
+
+main{max-width:760px;margin:0 auto;padding:16px 24px 96px}
+section{margin-top:72px}
+h2{font-family:var(--display);font-weight:500;font-size:28px;color:#fbefe0;margin-bottom:24px}
+.lead{font-size:20px;line-height:1.55;color:#f0dcc6;max-width:58ch}
+.lead + .lead{margin-top:14px}
+
+.row{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.when{font-size:14px;color:var(--muted);padding-top:3px;font-variant-numeric:tabular-nums}
+.what h3{font-size:18px;font-weight:600;color:#fbefe0}
+.what .role{color:var(--sand)}
+.what p{color:var(--dust);font-size:16px;margin-top:4px;max-width:60ch}
+.now{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sand);margin-left:8px;vertical-align:middle}
+
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.proj{position:relative;background:var(--ember);border-radius:14px;overflow:hidden;text-decoration:none;display:block}
+.proj img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:saturate(.85)}
+.proj .t{padding:14px 16px 18px}
+.proj h3{font-size:17px;font-weight:600;color:#fbefe0}
+.proj p{font-size:15px;color:var(--muted);margin-top:2px}
+.proj:hover h3{color:var(--sand)}
+.proj.wide{grid-column:1/-1}
+.proj.wide img{aspect-ratio:21/9}
+
+.skills{display:grid;grid-template-columns:120px 1fr;gap:10px 24px;font-size:16px}
+.skills dt{color:var(--muted);font-size:14px;padding-top:2px}
+.skills dd{color:#f0dcc6}
+
+footer{max-width:760px;margin:0 auto;padding:32px 24px 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+footer a{text-decoration:none}footer a:hover{color:var(--sand)}
+
+@media (max-width:640px){
+  .hero{min-height:64vh}
+  .hero-inner{flex-direction:column-reverse;align-items:flex-start}
+  .portrait{width:84px;height:84px}
+  .row,.skills{grid-template-columns:1fr;gap:4px}
+  .projects{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.hero::before{animation:none;transform:none}}
+body{line-height:1.7}h1{font-weight:400;letter-spacing:-.03em;line-height:1.05;font-size:clamp(38px,7vw,68px)}.hero-inner>div{flex:1;min-width:0}
+@media (max-width:640px){main{padding-top:0}main section:first-child{margin-top:8px}section{margin-top:56px}.hero-inner{padding-bottom:32px}}
+.skilllist{font-size:18px;color:#f0dcc6;max-width:60ch}
+</style>
 </head>
 <body>
-
-    <div class="container">
-        <header class="header">
-            <div class="header-left">
-                <h1>christian hendrik wilsch</h1>
-                <p class="tagline">engineer</p>
-                <p class="location">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                    hamburg, germany
-                </p>
-            </div>
-            <img src="pic.png" alt="christian" class="header-pic">
-        </header>
-
-        <main>
-            <section class="section about">
-                <h2>about</h2>
-                <p>hi i am christian, i am interested in</p>
-                <ul>
-                    <li>learning</li>
-                    <li>creative work</li>
-                    <li>simplicity</li>
-                    <li>sports</li>
-                    <li>feedback</li>
-                </ul>
-            </section>
-
-            <section class="section">
-                <h2>experience</h2>
-                <div class="card">
-                    <div class="card-header">
-                        <h3>tkms</h3>
-                        <span class="card-date">06.2025 - 12.2025</span>
-                    </div>
-                    <p class="card-subtitle">master's student</p>
-                    <p class="card-location">kiel, germany</p>
-                    <p class="card-description">working on something with ai</p>
-                </div>
-                <div class="card">
-                    <div class="card-header">
-                        <h3>siemens gamesa renewable energy</h3>
-                        <span class="card-date">05.2021 - 06.2025</span>
-                    </div>
-                    <p class="card-subtitle">working student</p>
-                    <p class="card-location">hamburg, germany</p>
-                    <p class="card-description">working student specializing in offshore wind turbine foundation design</p>
-                </div>
-                <div class="card">
-                    <div class="card-header">
-                        <h3>siemens gamesa renewable energy</h3>
-                        <span class="card-date">09.2022 - 12.2022</span>
-                    </div>
-                    <p class="card-subtitle">internship in load and structural design</p>
-                    <p class="card-location">the hague, netherlands</p>
-                    <p class="card-description">internship in load and structural design for offshore wind turbines</p>
-                </div>
-            </section>
-
-            <section class="section">
-                <h2>publications</h2>
-                <div class="card card-clickable">
-                    <a href="https://www.issmge.org/uploads/publications/132/133/ISFOG2025-403.pdf" target="_blank" class="card-stretch-link"></a>
-                    <div class="card-header">
-                        <h3>soil modelling impact on the natural frequency of offshore wind turbines with reference to in-field measurements</h3>
-                    </div>
-                    <p class="card-description">international society for soil mechanics and geotechnical engineering (issmge) · june 9, 2025</p>
-                </div>
-            </section>
-
-            <section class="section">
-                <h2>education</h2>
-                <div class="card">
-                    <div class="card-header">
-                        <h3>master of science: mechanical engineering</h3>
-                        <span class="card-date">2024 - 2025</span>
-                    </div>
-                    <p class="card-location">hamburg university of applied sciences, hamburg, germany</p>
-                    <p class="card-description">study focus: computational methods</p>
-                </div>
-                <div class="card">
-                    <div class="card-header">
-                        <h3>bachelor of science: mechanical engineering</h3>
-                        <span class="card-date">2019 - 2023</span>
-                    </div>
-                    <p class="card-location">hamburg university of applied sciences, hamburg, germany</p>
-                    <p class="card-description">study focus: development & design</p>
-                </div>
-                <div class="card">
-                    <div class="card-header">
-                        <h3>german high school diploma (abitur)</h3>
-                        <span class="card-date">2011 - 2019</span>
-                    </div>
-                    <p class="card-location">gymnasium schenefeld, schenefeld, germany</p>
-                    <p class="card-description">stem concentration physics, chemistry</p>
-                    <p class="card-note">[2007-2008 elementary school at the cairo american college, <em>egypt</em>]</p>
-                </div>
-            </section>
-
-            <section class="section">
-                <h2>projects</h2>
-                <div class="card card-clickable">
-                    <a href="robotics.html" class="card-stretch-link"></a>
-                    <div class="card-header">
-                        <h3>robotic arm imitation learning</h3>
-                        <span class="status-dot"></span>
-                    </div>
-                    <p class="card-description">training a robotic arm to perform tasks using imitation learning</p>
-                    <img src="IMG_8067.jpeg" alt="robotic arm preview" class="card-thumb">
-                </div>
-                <div class="card card-clickable">
-                    <a href="https://studio-planer.com" target="_blank" class="card-stretch-link"></a>
-                    <div class="card-header">
-                        <h3>studio-planer.com</h3>
-                        <span class="status-dot blue"></span>
-                    </div>
-                    <p class="card-description">shift planning web app for a local gym</p>
-                    <img src="studio-planer-thumb.png" alt="studio-planer.com preview" class="card-thumb">
-                </div>
-                <div class="card card-clickable">
-                    <a href="chess-board.html" class="card-stretch-link"></a>
-                    <div class="card-header">
-                        <h3>chess board</h3>
-                    </div>
-                    <p class="card-description">handmade wooden chess board, built from scratch</p>
-                    <img src="chess-board.jpeg" alt="chess board preview" class="card-thumb">
-                </div>
-            </section>
-
-            <section class="section">
-                <h2>skills</h2>
-                <div class="tags">
-                    <span class="tag">mechanical engineering</span>
-                    <span class="tag">ai-assisted engineering</span>
-                    <span class="tag">CAD</span>
-                    <span class="tag">FEM / CFD</span>
-                    <span class="tag">simulation</span>
-                    <span class="tag">prototyping</span>
-                    <span class="tag">robotics</span>
-                    <span class="tag">machine learning</span>
-                    <span class="tag">web development</span>
-                </div>
-            </section>
-        </main>
-
-        <!-- ASCII Space Art -->
-        <div class="ascii-container">
-        <pre class="space-art">           <span class="star-orange star-twinkle">*</span>             .              <span class="star-yellow">*</span>        <span class="star-blue">+</span>         <span class="star-orange">*</span>             .        <span class="star-yellow star-twinkle">*</span>       <span class="star-blue">+</span>           <span class="star-orange">*</span>         .
-                 <span class="star-blue">*</span>       <span class="star-orange">+</span>                <span class="star-yellow star-twinkle">*</span>              .                    <span class="star-blue">*</span>                <span class="star-yellow">+</span>        .            <span class="star-orange">*</span>
-           '                  |              <span class="star-blue">*</span>       <span class="star-orange star-twinkle">+</span>                     .          <span class="star-yellow">*</span>              <span class="star-blue">+</span>            .
-       ()    .-.,="``"=.    - o -      <span class="star-yellow">*</span>           .                        <span class="star-orange">*</span>       .             <span class="star-blue star-twinkle">+</span>                <span class="star-yellow">*</span>
-             '=/_       \     |                <span class="star-blue">+</span>      <span class="star-orange">*</span>              .             <span class="star-yellow star-twinkle">*</span>          <span class="star-blue">+</span>                   <span class="star-orange">*</span>        .
-          <span class="star-yellow">*</span>   |  '=._    |            <span class="star-orange star-twinkle">*</span>        .                     <span class="star-blue">+</span>              <span class="star-yellow">*</span>       .                 <span class="star-orange">+</span>
-               \     `=./`,        '       <span class="star-blue">*</span>         <span class="star-yellow">+</span>          .                   <span class="star-orange star-twinkle">*</span>          <span class="star-blue">+</span>                 .         <span class="star-yellow">*</span>
-            .   '=.__.=' `='      <span class="star-blue star-twinkle">*</span>              <span class="star-orange">*</span>                   .         <span class="star-yellow">+</span>               <span class="star-blue">*</span>            <span class="star-orange">+</span>
-   <span class="star-orange">+</span>                         <span class="star-yellow star-twinkle">+</span>          <span class="star-blue">*</span>        .                  <span class="star-orange">*</span>        <span class="star-yellow">+</span>                 .           <span class="star-blue">*</span>             <span class="star-orange">+</span>
-        O      <span class="star-blue">*</span>        '       .       <span class="star-yellow">*</span>          <span class="star-orange star-twinkle">+</span>                       .           <span class="star-blue">*</span>            <span class="star-yellow">+</span>               <span class="star-orange">*</span>
-                                                  <span class="star-blue star-twinkle">*</span>        .                     <span class="star-yellow">+</span>         <span class="star-orange">*</span>                 .               <span class="star-blue">+</span>
-           <span class="star-yellow star-twinkle">*</span>             .              <span class="star-orange">*</span>      <span class="star-blue">+</span>          <span class="star-yellow">*</span>             .              <span class="star-orange star-twinkle">+</span>          <span class="star-blue">*</span>               <span class="star-yellow">*</span>
-                 '                          .         <span class="star-orange">*</span>                      <span class="star-blue star-twinkle">+</span>              .              <span class="star-yellow">*</span>            <span class="star-orange">+</span>
-     .        <span class="star-blue">+</span>        .            <span class="star-yellow star-twinkle">*</span>      <span class="star-orange">+</span>         .                <span class="star-blue">*</span>               <span class="star-yellow">+</span>           .                <span class="star-orange">*</span>
-  <span class="star-orange star-twinkle">*</span>              ___                      <span class="star-blue">*</span>        <span class="star-yellow">*</span>               .             <span class="star-orange">+</span>          <span class="star-blue star-twinkle">*</span>                <span class="star-yellow">*</span>
-            .--'   '-.         .              <span class="star-orange">+</span>        <span class="star-blue">*</span>                     <span class="star-yellow star-twinkle">*</span>         .           <span class="star-orange">+</span>                <span class="star-blue">*</span>
-           /  o    o  \              <span class="star-yellow">+</span>            .                 <span class="star-blue star-twinkle">*</span>                <span class="star-orange">+</span>        .              <span class="star-yellow">*</span>
-          |     __     |    .              .       <span class="star-orange star-twinkle">*</span>                  <span class="star-yellow">+</span>             <span class="star-blue">*</span>                .           <span class="star-orange">+</span>
-      <span class="star-blue">*</span>    \   /__\   /         .            <span class="star-yellow">*</span>       <span class="star-blue star-twinkle">+</span>                   <span class="star-orange">*</span>          .               <span class="star-yellow">+</span>           <span class="star-blue">*</span>
-            '-._  _.-'               <span class="star-orange">*</span>              .                 <span class="star-blue">+</span>              <span class="star-yellow star-twinkle">*</span>          <span class="star-orange">+</span>                .
-       .         ||            .             <span class="star-blue star-twinkle">*</span>        <span class="star-yellow">*</span>                    <span class="star-orange">+</span>         .              <span class="star-blue">*</span>              <span class="star-yellow">+</span>
-                 ||    <span class="star-yellow star-twinkle">*</span>                   <span class="star-blue">*</span>      <span class="star-orange">+</span>                     .            <span class="star-yellow">*</span>         <span class="star-blue star-twinkle">+</span>                  <span class="star-orange">*</span>
-              .-'||'-.                         .         <span class="star-yellow">*</span>                <span class="star-blue">+</span>              <span class="star-orange star-twinkle">*</span>          .                <span class="star-yellow">+</span>
-         <span class="star-orange">*</span>   /   ||   \        .            <span class="star-blue star-twinkle">*</span>        .                     <span class="star-yellow">+</span>         <span class="star-orange">*</span>                 <span class="star-blue">+</span>          .
-            |    ||    |            <span class="star-yellow star-twinkle">*</span>       '      <span class="star-orange">+</span>          .           <span class="star-blue">*</span>           <span class="star-yellow">+</span>                <span class="star-orange">*</span>
-             \   ||   /    <span class="star-blue">*</span>            .            <span class="star-yellow">*</span>                  <span class="star-orange star-twinkle">+</span>              <span class="star-blue">*</span>             .                <span class="star-yellow">+</span>
-          .   '-.__.-'             <span class="star-orange">*</span>                <span class="star-yellow star-twinkle">*</span>      <span class="star-blue">+</span>                 .              <span class="star-orange">*</span>          <span class="star-yellow">+</span>               <span class="star-blue">*</span>
-                                <span class="star-blue star-twinkle">*</span>        .              <span class="star-orange">*</span>        <span class="star-yellow">+</span>          <span class="star-blue">*</span>                .              <span class="star-orange">+</span>
-    .        <span class="star-yellow">*</span>           .---.                  .       <span class="star-blue">*</span>          <span class="star-orange star-twinkle">+</span>         <span class="star-yellow">*</span>                .               <span class="star-blue">+</span>
-       <span class="star-orange">*</span>              .-'     '-.            <span class="star-yellow star-twinkle">+</span>         .                  <span class="star-blue">*</span>            <span class="star-orange">+</span>          .                 <span class="star-yellow">*</span>
-   <span class="star-blue star-twinkle">+</span>              .-'  o     o  '-.         <span class="star-yellow">*</span>      <span class="star-orange">*</span>                       .              <span class="star-blue">+</span>           <span class="star-yellow star-twinkle">*</span>             <span class="star-orange">+</span>
-              <span class="star-orange star-twinkle">*</span>  |      ___      |    <span class="star-blue">+</span>           .                   <span class="star-yellow">*</span>              <span class="star-orange">+</span>         .               <span class="star-blue">*</span>
-          .      |     (___)     |          .      <span class="star-yellow star-twinkle">*</span>                   <span class="star-blue">+</span>                <span class="star-orange">*</span>          .              <span class="star-yellow">+</span>
-       <span class="star-yellow">*</span>          \    .___.    /    .    '<span class="star-orange star-twinkle">*</span>       <span class="star-blue">+</span>                     <span class="star-yellow">*</span>           .              <span class="star-orange">+</span>            <span class="star-blue star-twinkle">*</span>
-              <span class="star-blue">+</span>    '-.       .-'        <span class="star-yellow star-twinkle">*</span>          .                   <span class="star-orange">*</span>              <span class="star-blue">+</span>         <span class="star-yellow">*</span>                .
-           .           '---'        <span class="star-orange star-twinkle">*</span>         <span class="star-blue">*</span>      <span class="star-yellow">+</span>                 .            <span class="star-orange">+</span>                <span class="star-blue">*</span>          <span class="star-yellow">*</span>
-  <span class="star-blue star-twinkle">*</span>                               .         <span class="star-yellow">*</span>       <span class="star-orange">*</span>                       <span class="star-blue">+</span>          .              <span class="star-yellow">*</span>             <span class="star-orange star-twinkle">+</span>
-        .    <span class="star-orange">*</span>          <span class="star-blue star-twinkle">*</span>                <span class="star-yellow">*</span>      <span class="star-blue">+</span>       .            <span class="star-orange">*</span>                <span class="star-yellow star-twinkle">+</span>         .              <span class="star-blue">*</span>
-     <span class="star-orange star-twinkle">+</span>            .             <span class="star-blue">+</span>       .         <span class="star-yellow">*</span>      <span class="star-orange">*</span>                       .              <span class="star-blue">+</span>          <span class="star-yellow star-twinkle">*</span>             <span class="star-orange">+</span>
-                      <span class="star-orange">*</span>                 .              <span class="star-blue star-twinkle">*</span>                     <span class="star-yellow">+</span>              <span class="star-orange">*</span>          .                <span class="star-blue">+</span>
-   <span class="star-blue star-twinkle">*</span>        .               <span class="star-yellow">*</span>    ,MMM8&&&.       <span class="star-orange">+</span>                      .            <span class="star-blue">*</span>              <span class="star-yellow star-twinkle">+</span>            <span class="star-orange">*</span>
-                 .          _...MMMMM88&&&&..._        <span class="star-yellow star-twinkle">*</span>            <span class="star-blue">+</span>             <span class="star-orange">*</span>          .              <span class="star-yellow">+</span>
-       .                 .::'''MMMMM88&&&&&&'''::.      <span class="star-blue star-twinkle">*</span>            <span class="star-yellow">*</span>              <span class="star-orange">+</span>         .            <span class="star-blue">*</span>
-                        ::     MMMMM88&&&&&&     ::                      <span class="star-yellow star-twinkle">+</span>            <span class="star-orange">*</span>                .              <span class="star-blue">+</span>
-         .              '::....MMMMM88&&&&&&....::'       <span class="star-orange star-twinkle">*</span>                    <span class="star-blue">+</span>         <span class="star-yellow">*</span>                 .            <span class="star-orange">+</span>
-         .                 `''''MMMMM88&&&&''''`     <span class="star-yellow">+</span>            <span class="star-blue star-twinkle">*</span>              <span class="star-orange">+</span>          <span class="star-yellow">*</span>              .
-         :             - --<span class="star-orange star-twinkle">+</span>- -  'MMM8&&&'        <span class="star-blue">*</span>                  <span class="star-yellow">+</span>                <span class="star-orange">*</span>          .              <span class="star-blue">+</span>
-         !         .       !         <span class="star-yellow star-twinkle">*</span>        .                  <span class="star-orange">+</span>              <span class="star-blue">*</span>           <span class="star-yellow">+</span>                .
-         |        .             .             <span class="star-orange">+</span>       <span class="star-blue star-twinkle">*</span>                       .            <span class="star-yellow">*</span>              <span class="star-orange">+</span>           <span class="star-blue">*</span>
-         |_         <span class="star-yellow star-twinkle">+</span>                    <span class="star-orange">*</span>        .                  <span class="star-blue">+</span>                <span class="star-yellow">*</span>          .              <span class="star-orange">+</span>
-      ,  | `.                          .           <span class="star-yellow">*</span>                    <span class="star-orange star-twinkle">+</span>              <span class="star-blue">*</span>         <span class="star-yellow">+</span>                 .
---- --<span class="star-blue star-twinkle">+</span>-<#>-<span class="star-orange">+</span>- ---  --  -      <span class="star-yellow">*</span>            <span class="star-blue">+</span>                     <span class="star-orange">*</span>                <span class="star-yellow star-twinkle">+</span>          .             <span class="star-blue">*</span>
-      `._|_,'                      <span class="star-orange star-twinkle">*</span>          .                   <span class="star-yellow">+</span>              <span class="star-blue">*</span>             <span class="star-orange">+</span>                .
-         T                    <span class="star-yellow star-twinkle">+</span>        <span class="star-blue">*</span>        .               <span class="star-orange">*</span>                <span class="star-yellow">+</span>         <span class="star-blue star-twinkle">*</span>                 .
-         |              <span class="star-orange star-twinkle">*</span>           .            <span class="star-yellow">*</span>       <span class="star-blue">+</span>              <span class="star-orange">*</span>           .               <span class="star-yellow">+</span>
-         !        <span class="star-blue star-twinkle">*</span>          .               <span class="star-orange">+</span>           <span class="star-yellow">*</span>                <span class="star-blue">+</span>          .              <span class="star-orange">*</span>
-         :         . :        <span class="star-yellow star-twinkle">*</span>          .         <span class="star-blue">*</span>            <span class="star-orange">+</span>              <span class="star-yellow">*</span>          .             <span class="star-blue">+</span>
-         .       <span class="star-yellow">*</span>              <span class="star-orange star-twinkle">+</span>          <span class="star-blue">*</span>        .                  <span class="star-yellow">*</span>                <span class="star-orange">+</span>         <span class="star-blue star-twinkle">*</span>                 .
-
-              <span class="star-yellow star-twinkle">*</span>          <span class="star-blue">+</span>            <span class="star-orange">*</span>                      .              <span class="star-yellow">+</span>           <span class="star-blue star-twinkle">*</span>                <span class="star-orange">+</span>          .
-                   .                  <span class="star-yellow">*</span>                   <span class="star-blue star-twinkle">+</span>              <span class="star-orange">*</span>           .               <span class="star-yellow">+</span>             <span class="star-blue">*</span>
-       <span class="star-blue">*</span>              <span class="star-orange star-twinkle">+</span>         .            <span class="star-yellow">*</span>                    <span class="star-blue">+</span>                <span class="star-orange star-twinkle">*</span>          .              <span class="star-yellow">+</span>
-            .                     <span class="star-blue star-twinkle">*</span>                     <span class="star-yellow">+</span>              <span class="star-orange">*</span>           .               <span class="star-blue">+</span>             <span class="star-yellow star-twinkle">*</span>
-                  more coming soon...
-        </pre>
-        </div>
-
-        <footer class="footer">
-            <a href="legal.html" class="footer-link">impressum & datenschutz</a>
-        </footer>
-
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>christian<br>hendrik wilsch</h1>
+      <p class="sub">mechanical engineer building robots that talk, grip and run on local ai.</p>
     </div>
+    <img class="portrait" src="pic.png" alt="portrait of christian">
+  </div>
+</header>
 
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    const container = document.querySelector('.ascii-container');
-    if (!container) return;
+<main>
+  <section>
+    <p class="lead">hi, i'm christian. i started out designing offshore wind turbine foundations and drifted toward robots: a humanoid that holds conversations with a language model running in the same room, a 3d-printed arm learning by imitation, and a few things built from wood.</p>
+    <p class="lead">i like learning, creative work, simplicity, sports and honest feedback.</p>
+  </section>
 
-    const stars = Array.from(container.querySelectorAll('span[class*="star-"]'));
-    if (!stars.length) return;
+  <section>
+    <h2>experience</h2>
+    <div class="row"><div class="when">12.2026 – now</div><div class="what"><h3>rheinmetall landsysteme <span class="now" title="current"></span></h3><p class="role">junior engineer · kiel</p></div></div>
+    <div class="row"><div class="when">02.2026 – now</div><div class="what"><h3>robotics lab, kiel university of applied sciences</h3><p class="role">lab engineer, robotics &amp; ai · kiel</p><p>pepper humanoid with a locally hosted language model on nvidia dgx spark; lab infrastructure for the agentic ai course.</p></div></div>
+    <div class="row"><div class="when">06 – 12.2025</div><div class="what"><h3>tkms</h3><p class="role">master's student · kiel</p><p>working on something with ai.</p></div></div>
+    <div class="row"><div class="when">05.2021 – 06.2025</div><div class="what"><h3>siemens gamesa renewable energy</h3><p class="role">working student · hamburg</p><p>offshore wind turbine foundation design; bachelor's thesis on hybrid monopiles.</p></div></div>
+    <div class="row"><div class="when">09 – 12.2022</div><div class="what"><h3>siemens gamesa renewable energy</h3><p class="role">intern, load and structural design · the hague</p></div></div>
+  </section>
 
-    const MOUSE_RADIUS = 150;
-    const MAX_OFFSET = 180;
-    const RETURN_SPEED = 0.3;
+  <section>
+    <h2>projects</h2>
+    <div class="projects">
+      <a class="proj wide" href="robotics.html"><img src="IMG_8067.jpeg" alt="so-101 robotic arm next to a whiteboard marker"><div class="t"><h3>robotic arm imitation learning</h3><p>so-101 arm trained with lerobot, plus an auto-calibration script</p></div></a>
+      <a class="proj" href="https://studio-planer.com"><img src="studio-planer-thumb.png" alt="studio-planer login screen"><div class="t"><h3>studio-planer.com</h3><p>shift planning for a local gym</p></div></a>
+      <a class="proj" href="chess-board.html"><img src="chess-board.jpeg" alt="handmade wooden chess board"><div class="t"><h3>chess board</h3><p>handmade, from raw wood</p></div></a>
+    </div>
+  </section>
 
-    let mouseX = null;
-    let mouseY = null;
+  <section>
+    <h2>talks &amp; publications</h2>
+    <div class="row"><div class="when">09.2026</div><div class="what"><h3>ai meets article 25</h3><p>live demo of a privacy-friendly pepper care scenario with jens lüssem, uld summer academy, kiel</p></div></div>
+    <div class="row"><div class="when">06.2025</div><div class="what"><h3><a href="https://www.issmge.org/uploads/publications/132/133/ISFOG2025-403.pdf">soil modelling impact on the natural frequency of offshore wind turbines with reference to in-field measurements</a></h3><p>isfog 2025, issmge</p></div></div>
+  </section>
 
-    const starData = stars.map(el => {
-        const rect = el.getBoundingClientRect();
-        const contRect = container.getBoundingClientRect();
-        return {
-            el,
-            x: rect.left - contRect.left + container.scrollLeft + rect.width / 2,
-            y: rect.top - contRect.top + rect.height / 2,
-            offsetX: 0,
-            offsetY: 0
-        };
-    });
+  <section>
+    <h2>education</h2>
+    <div class="row"><div class="when">2024 – 2026</div><div class="what"><h3>m.sc. mechanical engineering</h3><p>haw hamburg, focus on computational methods</p></div></div>
+    <div class="row"><div class="when">2019 – 2023</div><div class="what"><h3>b.sc. mechanical engineering</h3><p>haw hamburg, focus on development &amp; design</p></div></div>
+    <div class="row"><div class="when">2011 – 2019</div><div class="what"><h3>abitur</h3><p>gymnasium schenefeld; one year of elementary school at cairo american college, egypt</p></div></div>
+  </section>
 
-    function recache() {
-        const contRect = container.getBoundingClientRect();
-        starData.forEach(s => {
-            s.el.style.transform = '';
-            s.offsetX = 0;
-            s.offsetY = 0;
-        });
-        requestAnimationFrame(() => {
-            starData.forEach(s => {
-                const rect = s.el.getBoundingClientRect();
-                s.x = rect.left - contRect.left + container.scrollLeft + rect.width / 2;
-                s.y = rect.top - contRect.top + rect.height / 2;
-            });
-        });
-    }
-
-    let resizeTimer;
-    window.addEventListener('resize', () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(recache, 200);
-    });
-
-    container.addEventListener('mousemove', e => {
-        const contRect = container.getBoundingClientRect();
-        mouseX = e.clientX - contRect.left + container.scrollLeft;
-        mouseY = e.clientY - contRect.top;
-    });
-
-    container.addEventListener('mouseleave', () => {
-        mouseX = null;
-        mouseY = null;
-    });
-
-    function tick() {
-        for (const s of starData) {
-            let pushed = false;
-
-            if (mouseX !== null) {
-                const dx = s.x + s.offsetX - mouseX;
-                const dy = s.y + s.offsetY - mouseY;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-
-                if (dist < MOUSE_RADIUS && dist > 0) {
-                    const force = (1 - dist / MOUSE_RADIUS);
-                    const angle = Math.atan2(dy, dx);
-                    s.offsetX += Math.cos(angle) * force * 8;
-                    s.offsetY += Math.sin(angle) * force * 8;
-
-                    const mag = Math.sqrt(s.offsetX * s.offsetX + s.offsetY * s.offsetY);
-                    if (mag > MAX_OFFSET) {
-                        s.offsetX = (s.offsetX / mag) * MAX_OFFSET;
-                        s.offsetY = (s.offsetY / mag) * MAX_OFFSET;
-                    }
-                    pushed = true;
-                }
-            }
-
-            if (!pushed) {
-                const mag = Math.sqrt(s.offsetX * s.offsetX + s.offsetY * s.offsetY);
-                if (mag > 0.5) {
-                    s.offsetX -= (s.offsetX / mag) * RETURN_SPEED;
-                    s.offsetY -= (s.offsetY / mag) * RETURN_SPEED;
-                } else {
-                    s.offsetX = 0;
-                    s.offsetY = 0;
-                }
-            }
-
-            if (s.offsetX === 0 && s.offsetY === 0) {
-                s.el.style.transform = '';
-            } else {
-                s.el.style.transform = `translate(${s.offsetX}px, ${s.offsetY}px)`;
-            }
-        }
-        requestAnimationFrame(tick);
-    }
-
-    requestAnimationFrame(tick);
-});
-</script>
+  <section>
+    <h2>skills</h2>
+    <p class="skilllist">mechanical engineering, ai-assisted engineering, cad, fem / cfd, simulation, prototyping, robotics, machine learning, web development</p>
+  </section>
+</main>
+<footer><span>hamburg &amp; kiel, germany</span><a href="legal.html">impressum &amp; datenschutz</a></footer>
 </body>
 </html>
